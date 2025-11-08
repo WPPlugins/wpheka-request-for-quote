@@ -3,16 +3,17 @@
  * Plugin Name: Request For Quote
  * Plugin URI: https://www.wpheka.com/product/request-for-quote/
  * Description: The <code><strong>Request For Quote</strong></code> plugin allows your customers to submit quotes for any product and negotiate with you for the best price.
- * Version: 1.6
+ * Version: 1.6.1
  * Author: WPHEKA
  * Author URI: https://www.wpheka.com
  * Text Domain: wpheka-request-for-quote
  * Domain Path: /languages/
- * Requires at least: 4.4
- * Tested up to: 6.7.1
+ * Requires at least: 4.8
+ * Tested up to: 6.8.3
  * Requires Plugins: woocommerce
  * WC requires at least: 3.0
- * WC tested up to: 9.4.2
+ * WC tested up to: 10.3.4
+ * Woo: 10.3.4
  * License: GPLv3 or later
  *
  * @package   WPHEKA_Rfq

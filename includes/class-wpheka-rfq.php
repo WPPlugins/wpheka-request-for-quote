@@ -121,6 +121,7 @@ final class WPHEKA_Rfq
         add_action('init', array( $this, 'init' ), 5);
         add_action('init', array( 'WPHEKA_Rfq_Shortcodes', 'init' ));
         add_filter('woocommerce_email_classes', array( $this, 'include_rfq_emails' ));
+        add_action('before_woocommerce_init', array( $this, 'declare_compatibility' ));
     }
 
     /**
@@ -277,8 +278,10 @@ final class WPHEKA_Rfq
         // Session class, handles session data for users - can be overwritten if custom handler is needed.
         $session_class = apply_filters('wpheka_rfq_session_handler', 'WPHEKA_RFQ_Session_Handler');
         if (is_null($this->session) || ! $this->session instanceof $session_class) {
-            $this->session = new $session_class();
-            $this->session->init();
+            if (class_exists($session_class)) {
+                $this->session = new $session_class();
+                $this->session->init();
+            }
         }
     }
 
@@ -433,5 +436,18 @@ final class WPHEKA_Rfq
         }
 
         return isset($tab_settings[ $field ]) ? $tab_settings[ $field ] : false;
+    }
+
+    /**
+     * Declare compatibility with WooCommerce features
+     *
+     * @since 1.6.1
+     */
+    public function declare_compatibility()
+    {
+        if (class_exists('\Automattic\WooCommerce\Utilities\FeaturesUtil')) {
+            \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', WPHEKA_RFQ_PLUGIN_FILE, true);
+            \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('cart_checkout_blocks', WPHEKA_RFQ_PLUGIN_FILE, false);
+        }
     }
 }

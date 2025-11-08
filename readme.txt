@@ -1,9 +1,9 @@
 === Request For Quote ===
-Contributors: akshayaswaroop, wpheka
+Contributors: wpheka, akshayaswaroop
 Tags: request a quote button, woocommerce request for quote, woocommerce request a quote shortcode, request a quote, quote, WPHEKA, quotations, request for quote, rfq, raq, proposal, ask an estimate, budget, email quote
 Requires at least: 4.8
-Tested up to: 6.7.1
-Stable tag: 1.6
+Tested up to: 6.8.3
+Stable tag: 1.6.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Donate link: paypal.me/AKSHAYASWAROOP
@@ -50,6 +50,15 @@ If you enjoyed this plugin then please put a review, that will encourage me to b
 3. Configure email notifications
 
 == Changelog ==
+
+= 1.6.1 - 2025-11-09 =
+* Enhancement - WooCommerce HPOS (High Performance Order Storage) compatibility added.
+* Enhancement - WooCommerce Version 10.3.4 compatibility added.
+* Security - Fixed missing nonce verification in shop AJAX handler.
+* Security - Improved data sanitization with proper wp_unslash() calls.
+* Enhancement - Externalized inline JavaScript for better security practices.
+* Enhancement - Added proper error handling for session class instantiation.
+* Enhancement - Improved code organization and separation of concerns.
 
 = 1.6 - 2024-12-03 =
 * Enhancement - WooCommerce Version 9.4.2 compatibility added.
