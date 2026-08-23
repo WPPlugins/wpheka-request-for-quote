@@ -1,15 +1,14 @@
 === Request For Quote ===
 Contributors: wpheka, akshayaswaroop
-Tags: request a quote button, woocommerce request for quote, woocommerce request a quote shortcode, request a quote, quote, WPHEKA, quotations, request for quote, rfq, raq, proposal, ask an estimate, budget, email quote
-Requires at least: 4.8
-Tested up to: 7.0
-Requires PHP: 7.4
-Stable tag: 1.7.2
+Tags: request a quote, request for quote, quote, woocommerce, rfq
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 8.1
+Stable tag: 1.8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
-Donate link: paypal.me/AKSHAYASWAROOP
-
-Request For Quote plugin allows your customers to submit quotes for any product and negotiate with you for the best price. This extension can be a great tool to generate customer leads for future engagement.
+Donate link: https://www.paypal.me/AKSHAYASWAROOP
+Let customers request a quote on any product and negotiate the best price, turning product enquiries into sales leads.
 
 == Description ==
 **Request For Quote** allows your customers to add products to a quote basket and negotiate with you for the best price. This Extension helps both sides to reach a price agreement, which decreases cart abandonment with price reason and increase purchases.
@@ -51,6 +50,17 @@ If you enjoyed this plugin then please put a review, that will encourage me to b
 3. Configure email notifications
 
 == Changelog ==
+
+= 1.8.0 - 2026-08-22 =
+* Security - Escaped the quote table's output and tightened validation in the public add-to-quote handler.
+* Fix - On a network, activating for all sites now sets up every site, and a site created afterwards gets its own quote session table. Previously only one site was set up and later sites got nothing, with no error shown.
+* Fix - On a network, settings are read from the same per-site row they are saved to. They could previously read back empty.
+* Change - The review request now appears on the Dashboard rather than on every admin screen, waits until three quotes have been submitted instead of counting days, and is dismissed per user rather than for the whole site. Anyone who already dismissed it will not be asked again.
+* Fix - Escaped the quote email template's heading.
+* Fix - Product images in the quote table keep their responsive attributes, so browsers can pick an appropriate size again.
+* Enhancement - Declared compatible with the Cart and Checkout blocks. This plugin adds nothing to the cart or checkout and keeps its own session, so block checkout is unaffected. It previously declared itself incompatible, which showed store owners a warning that was not warranted.
+* Enhancement - Adopted the WPHEKA framework for settings, the quote session table and site provisioning.
+* Enhancement - Requires PHP 8.1 and WordPress 6.5. WordPress 7.1 and WooCommerce 11.0.1 compatibility added.
 
 = 1.7.2 - 2026-05-27 =
 * Feature - Added a polite 5-star review request notice for store admins, shown after 7 days and at least one quote submission. Includes "Sure, you deserve it", "I already did", "Maybe later" (14-day snooze) and "Don't ask again" options.

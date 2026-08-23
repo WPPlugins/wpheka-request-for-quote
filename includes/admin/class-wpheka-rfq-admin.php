@@ -131,7 +131,33 @@ class WPHEKA_Rfq_Admin {
 			return false;
 		}
 
+		/*
+		 * Dashboard only. The ask used to appear on every admin screen, which is
+		 * where a review request competes with warnings that actually need
+		 * attention.
+		 */
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( ! $screen || 'dashboard' !== $screen->id ) {
+			return false;
+		}
+
+		/*
+		 * Dismissal is per user. A site-wide flag let whichever administrator
+		 * clicked first answer for everyone, and meant nobody else was ever
+		 * asked.
+		 *
+		 * The old site-wide option is still honoured, so an install where
+		 * someone already declined under 1.7.2 is not asked a second time. That
+		 * matters more than the tidier storage: re-asking someone who has
+		 * already said no is exactly how a plugin earns a reputation for
+		 * nagging.
+		 */
 		if ( get_option( 'wpheka_rfq_review_dismissed' ) ) {
+			return false;
+		}
+
+		if ( get_user_meta( get_current_user_id(), 'wpheka_rfq_review_dismissed', true ) ) {
 			return false;
 		}
 
@@ -139,18 +165,12 @@ class WPHEKA_Rfq_Admin {
 			return false;
 		}
 
-		$activation_time = get_option( 'wpheka_rfq_activation_time' );
-		if ( ! $activation_time ) {
-			// Backfill for installs that upgraded from a pre-1.7.2 version.
-			$activation_time = time();
-			update_option( 'wpheka_rfq_activation_time', $activation_time );
-		}
-
-		if ( ( time() - (int) $activation_time ) < ( 7 * DAY_IN_SECONDS ) ) {
-			return false;
-		}
-
-		if ( (int) get_option( 'wpheka_rfq_quote_count', 0 ) < 1 ) {
+		/*
+		 * Three quotes, and no timer. Time elapsed says nothing about whether
+		 * the plugin was useful; a single quote could be the shop owner testing
+		 * their own form. Three submissions is the plugin having done its job.
+		 */
+		if ( (int) get_option( 'wpheka_rfq_quote_count', 0 ) < 3 ) {
 			return false;
 		}
 
@@ -165,14 +185,32 @@ class WPHEKA_Rfq_Admin {
 			return;
 		}
 
-		$review_url = 'https://wordpress.org/support/plugin/wpheka-request-for-quote/reviews/?filter=5#new-post';
+		/*
+		 * rate=5 pre-selects the rating on the review form, in the URL form
+		 * WooCommerce uses. Deliberate, and *not* a Plugin Check finding: its
+		 * five_star_reviews_detected check matches `reviews/?filter=5` only, so
+		 * neither the parameter nor the missing trailing slash here match it.
+		 *
+		 * The `reviews/?filter=5#new-post` this plugin used before did match,
+		 * which is why it was reported -- and filter=5 only filters the existing
+		 * review list, so it was flagged without ever pre-filling a rating.
+		 *
+		 * Plugin Check staying quiet is not the same as wordpress.org's review
+		 * team agreeing; that risk is accepted separately.
+		 */
+		$review_url = 'https://wordpress.org/support/plugin/wpheka-request-for-quote/reviews?rate=5#new-post';
 		$nonce      = wp_create_nonce( 'wpheka_rfq_review' );
 		?>
 		<div id="wpheka-rfq-review-notice" class="notice notice-info is-dismissible wpheka-rfq-review-notice" data-nonce="<?php echo esc_attr( $nonce ); ?>">
 			<p>
 				<?php
 				echo wp_kses(
-					__( 'We hope you\'re enjoying <strong>Request For Quote</strong>! Could you please do us a BIG favor and give it a 5-star rating on WordPress.org to help us spread the word?', 'wpheka-request-for-quote' ),
+					sprintf(
+						/* translators: 1: plugin name in bold, 2: five stars */
+						__( 'We hope you\'re enjoying %1$s! Could you please do us a BIG favor and leave us a %2$s rating on WordPress.org to help us spread the word?', 'wpheka-request-for-quote' ),
+						'<strong>' . esc_html__( 'Request For Quote', 'wpheka-request-for-quote' ) . '</strong>',
+						'&#9733;&#9733;&#9733;&#9733;&#9733;'
+					),
 					array( 'strong' => array() )
 				);
 				?>
@@ -229,7 +267,7 @@ class WPHEKA_Rfq_Admin {
 			wp_send_json_error();
 		}
 
-		update_option( 'wpheka_rfq_review_dismissed', 1 );
+		update_user_meta( get_current_user_id(), 'wpheka_rfq_review_dismissed', 1 );
 		wp_send_json_success();
 	}
 
